@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>七龍珠Z II - 激神弗力札 DEMO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="nes-container">
+        
+        <!-- 上半部：螢幕畫面區 -->
+        <div id="screen-top">
+            
+            <!-- 1. 地圖模式 -->
+            <div id="map-view" class="active-view">
+                <div id="map-grid"></div>
+            </div>
+
+            <!-- 2. 戰鬥演出模式 -->
+            <div id="battle-view" class="hidden-view">
+                <div id="battlefield">
+                    <div id="player-sprite" class="sprite">悟<br>空</div>
+                    <div id="enemy-sprite" class="sprite">フ<br>リ<br>︱<br>ザ</div>
+                </div>
+            </div>
+            
+            <!-- 3. 結局感謝名單 -->
+            <div id="ending-view" class="hidden-view">
+                <div class="ending-content">
+                    <h2>THE END</h2>
+                    <br>
+                    <p>感謝您的遊玩！</p>
+                    <p>這宇宙的和平暫時恢復了...</p>
+                    <br>
+                    <p>【開發團隊】</p>
+                    <p>程式設計：Antigravity</p>
+                    <p>企劃規劃：User</p>
+                    <p>原作致敬：鳥山明 / NAMCO BANDAI</p>
+                    <br>
+                    <button id="btn-restart" class="nes-btn" onclick="resetGame()">再玩一次</button>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- 中間：對話與數據框 -->
+        <div id="status-window" class="nes-box">
+            
+            <div class="status-col player-status">
+                <div class="char-name">悟 空</div>
+                <div>HP: <span id="player-hp">999</span></div>
+                <div>BE: <span id="player-be">200</span></div>
+            </div>
+            
+            <div class="status-col msg-col">
+                <div id="message-text">フリーザ が あらわれた！<br>(弗力札 出現了！)</div>
+            </div>
+            
+            <div class="status-col enemy-status">
+                <div class="char-name">弗力札</div>
+                <div>HP: <span id="enemy-hp">???</span></div>
+                <div>BE: ???</div>
+            </div>
+            
+        </div>
+
+        <!-- 下半部：手牌區 -->
+        <div id="hand-window">
+            <!-- 這裡將由 JavaScript 動態產生 5 張手牌 -->
+        </div>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

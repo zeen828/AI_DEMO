@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>線上廟宇抽籤 DEMO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="background-layer"></div>
+    
+    <div id="app" class="app-container">
+        <header>
+            <h1>線上廟宇抽籤</h1>
+            <p class="subtitle">Online Temple Fortune Drawing</p>
+        </header>
+
+        <!-- 區塊 1: 地區與廟宇選擇 -->
+        <section id="section-select" class="view-section active">
+            <h2>選擇地區與廟宇</h2>
+            <div class="controls form-group">
+                <label for="region-select">地區 / Region</label>
+                <select id="region-select">
+                    <option value="">-- 請選擇地區 --</option>
+                </select>
+                
+                <label for="temple-select">廟宇 / Temple</label>
+                <select id="temple-select" disabled>
+                    <option value="">-- 先選擇地區 --</option>
+                </select>
+            </div>
+            <button id="btn-goto-draw" class="btn-primary" disabled>前往求籤</button>
+        </section>
+
+        <!-- 區塊 2: 抽籤互動 -->
+        <section id="section-draw" class="view-section hidden">
+            <h2 id="draw-temple-name"></h2>
+            
+            <div class="draw-interactive">
+                <div id="fortune-stick-cup" class="cup">
+                    <div class="stick stick1"></div>
+                    <div class="stick stick2"></div>
+                    <div class="stick stick3"></div>
+                </div>
+            </div>
+            
+            <div class="instruction">
+                <p>請在心中默念您的姓名、出生年月日及所求之事，然後按下求籤按鈕。</p>
+            </div>
+            <button id="btn-draw" class="btn-primary">誠心求籤 (Draw Fortune)</button>
+        </section>
+
+        <!-- 區塊 3: 抽籤結果與改運建議 -->
+        <section id="section-result" class="view-section hidden">
+            <div class="result-header">
+                <div class="lot-number">
+                    <span>第 <span id="res-lot-num"></span> 籤</span>
+                    <span id="res-lot-type" class="badge"></span>
+                </div>
+                
+                <div class="lang-controls">
+                    <button class="btn-lang active" data-lang="zh">繁體中文</button>
+                    <button class="btn-lang" data-lang="en">English</button>
+                    <button class="btn-lang" data-lang="ja">日本語</button>
+                </div>
+            </div>
+            
+            <div class="content-box poem-box">
+                <div class="corner top-left"></div>
+                <div class="corner top-right"></div>
+                <div class="corner bottom-left"></div>
+                <div class="corner bottom-right"></div>
+                <div id="res-poem" class="poem-text"></div>
+            </div>
+
+            <div class="content-box explanation-box">
+                <h3>解籤說明 / Explanation</h3>
+                <p id="res-explanation"></p>
+            </div>
+
+            <div class="content-box remedy-box">
+                <h3>改運建議 / Advice</h3>
+                <p id="res-remedy"></p>
+            </div>
+
+            <button id="btn-restart" class="btn-secondary">返回重試 (Restart)</button>
+        </section>
+
+        <!-- 加載中遮罩 -->
+        <div id="loading-overlay" class="overlay hidden">
+            <div class="spinner"></div>
+            <p>神明指示中...</p>
+        </div>
+    </div>
+    
+    <script src="mockApi.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

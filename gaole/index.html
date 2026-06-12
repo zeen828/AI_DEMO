@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Ga-Olé</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <!-- 標題畫面 -->
+        <div id="screen-title" class="screen active">
+            <h1>Web Ga-Olé</h1>
+            <p>點擊畫面開始</p>
+            <div class="coin-insert">請投入1枚代幣 (點擊)</div>
+            <button id="btn-view-collection" class="btn-menu">查看我的卡匣收藏</button>
+        </div>
+
+        <!-- 選擇路線畫面 -->
+        <div id="screen-route" class="screen">
+            <h2>選擇路線！</h2>
+            <div class="route-options">
+                <div class="route-btn" data-route="grass">草之路線 🌿</div>
+                <div class="route-btn" data-route="water">水之路線 💧</div>
+                <div class="route-btn" data-route="fire">火之路線 🔥</div>
+            </div>
+        </div>
+
+        <!-- 戰鬥畫面 -->
+        <div id="screen-battle" class="screen">
+            
+            <div id="enemy-area">
+                <div id="enemy-pokemon" class="pokemon enemy">
+                    <div class="hp-bar-container"><div id="enemy-hp" class="hp-bar"></div></div>
+                    <div class="sprite" id="enemy-sprite">🐲</div>
+                    <div class="name" id="enemy-name">快龍</div>
+                </div>
+                <div id="message-box">野生寶可夢出現了！</div>
+            </div>
+
+            <!-- 中央時間軸與演出區 -->
+            <div id="center-action-area">
+                
+                <!-- 攻擊順序時間軸 -->
+                <div id="timeline">
+                    <div id="timeline-finish-line">ATTACK!</div>
+                    <div id="timeline-track">
+                        <!-- 敵我雙方的頭像 -->
+                        <div id="enemy-marker" class="timeline-marker">🐲</div>
+                        <div id="player-marker" class="timeline-marker">🐭</div>
+                    </div>
+                </div>
+                
+                <!-- 輪盤區 (攻擊時出現) -->
+                <div id="roulette-container" style="display: none;">
+                    <div id="roulette-value">50</div>
+                </div>
+
+                <!-- 回合標示區 -->
+                <div id="turn-announcement" style="display: none;"></div>
+            </div>
+
+            <div id="player-area">
+                <div id="player-pokemon" class="pokemon player">
+                    <div class="hp-bar-container"><div id="player-hp" class="hp-bar"></div></div>
+                    <div class="sprite" id="player-sprite">🐭</div>
+                    <div class="name" id="player-name">皮卡丘</div>
+                </div>
+                
+                <!-- 左右兩個巨大的打擊按鈕 -->
+                <div id="hit-buttons-container">
+                    <button id="btn-hit-left" class="hit-btn btn-left">左打 (Z)</button>
+                    <button id="btn-hit-right" class="hit-btn btn-right">右打 (X)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 捕獲畫面 (Get Chance) -->
+        <div id="screen-catch" class="screen">
+            <h2>Get Chance! 捕獲時間！</h2>
+            <div id="pokeball-roulette">
+                <div class="ball-display" id="current-ball">🔴 精靈球</div>
+            </div>
+            
+            <div id="hit-buttons-container-catch">
+                <button id="btn-throw-ball" class="hit-btn btn-center">丟出精靈球！(按下按鈕)</button>
+            </div>
+            
+            <div id="catch-msg" class="message"></div>
+            
+            <div id="disk-result" style="display:none;">
+                <div class="disk" id="caught-disk">
+                    <div class="sprite" id="disk-sprite"></div>
+                    <div class="name" id="disk-name"></div>
+                </div>
+                <button id="btn-restart" style="margin-top:20px;" class="btn-menu">再次遊玩</button>
+            </div>
+        </div>
+
+        <!-- 收藏畫面 -->
+        <div id="screen-collection" class="screen">
+            <h2>我的寶可夢卡匣收藏</h2>
+            <div id="collection-grid">
+                <!-- 這裡將由 JS 動態生成卡匣 -->
+            </div>
+            <button id="btn-close-collection" class="btn-menu" style="margin-top: 20px;">返回主畫面</button>
+            <button id="btn-clear-collection" class="btn-menu" style="margin-top: 10px; background: #f44336; border-color: #f44336;">清除紀錄</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

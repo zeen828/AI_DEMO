@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣智慧建築展示系統 (Smart Building Dashboard)</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 背景特效 -->
+    <div class="bg-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="dashboard-wrap">
+        <!-- 左側導覽列 -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <i class="fa-solid fa-city"></i>
+                <h2>Smart TW</h2>
+            </div>
+            <ul class="nav">
+                <li class="active" data-target="view-overview"><i class="fa-solid fa-border-all"></i>總覽總監控</li>
+                <li data-target="view-energy"><i class="fa-solid fa-bolt"></i>能源管理</li>
+                <li data-target="view-env"><i class="fa-solid fa-leaf"></i>環境監控</li>
+                <li data-target="view-sec"><i class="fa-solid fa-shield-halved"></i>安全防護</li>
+                <li data-target="view-auto"><i class="fa-solid fa-house-signal"></i>智慧自動化</li>
+                <li data-target="view-prop"><i class="fa-solid fa-building-user"></i>物業服務</li>
+            </ul>
+        </aside>
+
+        <!-- 右側主要內容區 -->
+        <main class="main-content">
+            
+            <!-- 頂部資訊列 -->
+            <header class="top-nav glass-panel">
+                <div class="header-left">
+                    <button id="mobile-menu-btn" class="mobile-only"><i class="fa-solid fa-bars"></i></button>
+                    <h1 id="page-title">建築戰情中央看板 (Overview)</h1>
+                    <span class="status-badge success" id="global-status"><i class="fa-solid fa-check-circle"></i> 系統運作正常</span>
+                </div>
+                <div class="header-right">
+                    <div class="weather">
+                        <i class="fa-solid fa-cloud-sun" style="color:#ffcc00;"></i> 台北市 26°C
+                    </div>
+                    <div class="datetime" id="clock">--:--:--</div>
+                    <div class="profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="Admin">
+                    </div>
+                </div>
+            </header>
+
+            <!-- 視圖容器 (SPA切換) -->
+            <div class="view-container">
+                
+                <!-- ==================== View 0: 總覽 (Overview) ==================== -->
+                <div id="view-overview" class="view-section active">
+                    <div class="grid-container">
+                        <!-- 1. 能源管理 (EMS) -->
+                        <div class="glass-card card-ems">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-bolt" style="color:var(--primary);"></i> 能源總覽 (EMS)</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="data-row">
+                                    <span class="label">今日總用電</span>
+                                    <span class="value val-highlight" id="ov-power-usage">1,245.8 <small>kWh</small></span>
+                                </div>
+                                <div class="progress-bar"><div class="fill" style="width:75%; background: var(--warning);"></div></div>
+                                
+                                <div class="data-row mt-15">
+                                    <span class="label">太陽能淨發電</span>
+                                    <span class="value" style="color:var(--success)"><i class="fa-solid fa-arrow-up"></i> <span id="ov-solar">42.3</span> <small>kW</small></span>
+                                </div>
+                                <div class="progress-bar"><div class="fill" style="width:40%; background: var(--success);"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 環境監控 -->
+                        <div class="glass-card card-env">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-leaf" style="color:var(--success);"></i> 全區環境健康</h3>
+                            </div>
+                            <div class="card-body grid-2col">
+                                <div class="metrics-circle">
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle" id="ov-pm25-circle" stroke-dasharray="30, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                    <div class="circle-content">
+                                        <span class="circle-num" id="ov-pm25-val">15</span>
+                                        <span class="circle-text">PM 2.5</span>
+                                    </div>
+                                </div>
+                                <div class="env-stats">
+                                    <div class="stat-item"><i class="fa-solid fa-temperature-half"></i> <span id="ov-temp">25.3</span>°C</div>
+                                    <div class="stat-item"><i class="fa-solid fa-droplet"></i> <span id="ov-hum">55</span>%</div>
+                                    <div class="stat-item"><b>CO2</b> <span id="ov-co2">410</span> <small>ppm</small></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. 安全防護 -->
+                        <div class="glass-card card-sec">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-shield-halved" style="color:var(--danger);"></i> 安全與門禁</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="cctv-grid">
+                                    <div class="cctv-cam"><span class="cam-label">▶ 大廳主攝</span><div class="scan-line"></div></div>
+                                    <div class="cctv-cam"><span class="cam-label">▶ 停車場</span><div class="scan-line"></div></div>
+                                </div>
+                                <div class="door-logs">
+                                    <h4>即時刷卡紀錄</h4>
+                                    <ul id="ov-log-list">
+                                        <li><span>12:05:12</span> 4A戶 張先生 進入</li>
+                                        <li><span>12:01:45</span> 管理員 巡邏打卡</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. 智慧自動化 -->
+                        <div class="glass-card card-auto">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-house-signal" style="color:#b266ff;"></i> 設備遠測控制</h3>
+                            </div>
+                            <div class="card-body control-panel">
+                                <div class="control-item">
+                                    <div class="control-info"><i class="fa-solid fa-lightbulb"></i> 大廳景觀燈</div>
+                                    <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                                </div>
+                                <div class="control-item">
+                                    <div class="control-info"><i class="fa-solid fa-fan"></i> 交誼廳空調 (26°C)</div>
+                                    <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                                </div>
+                                <div class="control-item">
+                                    <div class="control-info"><i class="fa-solid fa-faucet-drip"></i> 抽水馬達</div>
+                                    <label class="switch"><input type="checkbox"><span class="slider round"></span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. 物業管理 -->
+                        <div class="glass-card card-prop">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-building-user" style="color:#ff9800;"></i> 社區物業</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="announcement">
+                                    <div class="marquee-title"><i class="fa-solid fa-bullhorn"></i> 最新公告</div>
+                                    <div class="marquee-content">
+                                        <marquee behavior="scroll" direction="left" scrollamount="4">
+                                            [重要] 11/20 進行水塔清洗，停水時間為 13:00~17:00，請見諒。 | [活動] 週末中庭市集歡迎參加！
+                                        </marquee>
+                                    </div>
+                                </div>
+                                <div class="prop-stats mt-15">
+                                    <div class="prop-box highlight-box"><div class="num" id="ov-parcel">12</div><div class="desc">未領取包裹</div></div>
+                                    <div class="prop-box"><div class="num">3</div><div class="desc">待修繕派單</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== View 1: 能源管理 (Energy) ==================== -->
+                <div id="view-energy" class="view-section">
+                    <div class="full-grid-layout">
+                        <div class="glass-card col-span-2">
+                            <div class="card-header"><h3><i class="fa-solid fa-charging-station" style="color:var(--primary);"></i> 各樓層用電比例即時監控</h3></div>
+                            <div class="card-body chart-mock">
+                                <div class="bar-chart">
+                                    <div class="bar-wrap"><div class="bar-fill" style="height: 80%; background: var(--danger);"></div><span>1F (商業)</span></div>
+                                    <div class="bar-wrap"><div class="bar-fill" style="height: 40%; background: var(--secondary);"></div><span>2F (公設)</span></div>
+                                    <div class="bar-wrap"><div class="bar-fill" style="height: 55%; background: var(--primary);"></div><span>3F (住宅)</span></div>
+                                    <div class="bar-wrap"><div class="bar-fill" style="height: 60%; background: var(--primary);"></div><span>4F (住宅)</span></div>
+                                    <div class="bar-wrap"><div class="bar-fill" style="height: 30%; background: var(--primary);"></div><span>5F (住宅)</span></div>
+                                    <div class="bar-wrap"><div class="bar-fill" style="height: 15%; background: var(--success);"></div><span>RF (頂樓)</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card flex-col gap-15">
+                            <div class="stat-box br-green">
+                                <div><small>本月累計減碳量</small></div>
+                                <div class="huge-val color-success">1,452 <small>kg CO2e</small></div>
+                                <div><i class="fa-solid fa-tree"></i> 相當於種植了 120 棵樹</div>
+                            </div>
+                            <div class="stat-box br-blue">
+                                <div><small>儲能電池狀態 (BESS)</small></div>
+                                <div class="huge-val color-primary">85<small>%</small></div>
+                                <div class="progress-bar mt-10"><div class="fill" style="width:85%; background: var(--primary);"></div></div>
+                                <div style="margin-top:5px;">狀態: 放電中 (尖峰用電調節)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== View 2: 環境監控 (Environment) ==================== -->
+                <div id="view-env" class="view-section">
+                     <div class="full-grid-layout-even">
+                        <!-- 大廳 -->
+                        <div class="glass-card env-zone">
+                            <div class="card-header"><h3>🏢 一樓大廳 (Lobby)</h3></div>
+                            <div class="zone-data">
+                                <div class="data-pair"><span>溫度</span><span class="v">24.5 °C</span></div>
+                                <div class="data-pair"><span>濕度</span><span class="v">55 %</span></div>
+                                <div class="data-pair"><span>PM 2.5</span><span class="v color-success">12 <small>ug/m3</small></span></div>
+                                <div class="data-pair"><span>CO2</span><span class="v">405 <small>ppm</small></span></div>
+                            </div>
+                        </div>
+                        <!-- 健身房 -->
+                        <div class="glass-card env-zone">
+                            <div class="card-header"><h3>🏋️ 健身房 (Gym)</h3></div>
+                            <div class="zone-data">
+                                <div class="data-pair"><span>溫度</span><span class="v">22.0 °C</span></div>
+                                <div class="data-pair"><span>濕度</span><span class="v">45 %</span></div>
+                                <div class="data-pair"><span>PM 2.5</span><span class="v color-success">18 <small>ug/m3</small></span></div>
+                                <div class="data-pair"><span>CO2</span><span class="v color-warning">850 <small>ppm</small></span></div>
+                                <small style="color:var(--warning);">* CO2 偏高，外氣引進系統已自動啟動</small>
+                            </div>
+                        </div>
+                        <!-- 停車場 -->
+                        <div class="glass-card env-zone">
+                            <div class="card-header"><h3>🚗 地下停車場 (B1)</h3></div>
+                            <div class="zone-data">
+                                <div class="data-pair"><span>溫度</span><span class="v">28.5 °C</span></div>
+                                <div class="data-pair"><span>濕度</span><span class="v">70 %</span></div>
+                                <div class="data-pair"><span>一氧化碳 (CO)</span><span class="v color-success">8 <small>ppm</small></span></div>
+                                <div class="progress-bar mt-10"><div class="fill" style="width:10%; background: var(--success);"></div></div>
+                            </div>
+                        </div>
+                        <!-- 頂樓水質 -->
+                        <div class="glass-card env-zone">
+                            <div class="card-header"><h3>💧 頂樓水塔水質監測</h3></div>
+                            <div class="zone-data">
+                                <div class="data-pair"><span>pH 值</span><span class="v">7.2 <small>(正常)</small></span></div>
+                                <div class="data-pair"><span>濁度 (NTU)</span><span class="v">0.5 <small>(清澈)</small></span></div>
+                                <div class="data-pair"><span>有效氯</span><span class="v">0.4 <small>mg/L</small></span></div>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+
+                <!-- ==================== View 3: 安全防護 (Security) ==================== -->
+                <div id="view-sec" class="view-section">
+                    <div class="full-grid-layout">
+                        <div class="glass-card col-span-2">
+                            <div class="card-header"><h3><i class="fa-solid fa-video" style="color:var(--danger);"></i> CCTV 監視器矩陣</h3></div>
+                            <div class="cctv-grid-large">
+                                <div class="cctv-cam large"><span class="cam-label">▶ 大門車道 (車牌辨識啟用)</span><div class="scan-line"></div><div class="overlay-text">辨識中: ABC-1234</div></div>
+                                <div class="cctv-cam large"><span class="cam-label">▶ 大廳主攝 (人臉辨識)</span><div class="scan-line"></div></div>
+                                <div class="cctv-cam large"><span class="cam-label">▶ 頂樓逃生門 (電子圍籬)</span><div class="scan-line"></div></div>
+                                <div class="cctv-cam large"><span class="cam-label">▶ 電梯車廂 A</span><div class="scan-line"></div></div>
+                            </div>
+                        </div>
+                        <div class="glass-card">
+                            <div class="card-header"><h3><i class="fa-solid fa-id-card"></i> 詳細門禁日誌</h3></div>
+                            <div class="door-logs full-logs">
+                                <ul id="sec-log-list">
+                                    <li><span>12:05:12</span> [大廳] 4A戶 張先生</li>
+                                    <li><span>12:01:45</span> [頂樓] 管理員 巡邏</li>
+                                    <li><span>11:58:30</span> [B1車道] 2B戶 車輛進入</li>
+                                    <li><span>11:45:00</span> [公設] 清潔人員 離開</li>
+                                    <li><span>11:30:22</span> [大廳] 訪客 登記進入</li>
+                                    <li><span>11:20:10</span> [交誼廳] 3C戶 李先生</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== View 4: 智慧自動化 (Automation) ==================== -->
+                <div id="view-auto" class="view-section">
+                    <div class="full-grid-layout-even">
+                        <div class="glass-card">
+                            <div class="card-header"><h3><i class="fa-solid fa-magic"></i> 情境模式 (Scenario)</h3></div>
+                            <div class="scenario-buttons">
+                                <button class="btn-scenario active"><i class="fa-solid fa-sun_bright"></i> 迎賓模式 (日間)</button>
+                                <button class="btn-scenario"><i class="fa-solid fa-moon"></i> 夜間節能模式</button>
+                                <button class="btn-scenario danger"><i class="fa-solid fa-triangle-exclamation"></i> 消防緊急模式</button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header"><h3><i class="fa-solid fa-lightbulb" style="color:#ffcc00;"></i> 公設照明控制</h3></div>
+                            <div class="control-list">
+                                <div class="control-item"><div class="control-info">大廳水晶燈</div><label class="switch"><input type="checkbox" checked><span class="slider round"></span></label></div>
+                                <div class="control-item"><div class="control-info">中庭步道燈</div><label class="switch"><input type="checkbox"><span class="slider round"></span></label></div>
+                                <div class="control-item"><div class="control-info">外牆洗牆燈 (排程開啟)</div><label class="switch"><input type="checkbox" checked disabled><span class="slider round"></span></label></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header"><h3><i class="fa-solid fa-fan" style="color:var(--secondary);"></i> 空調控制 (HVAC)</h3></div>
+                            <div class="control-list">
+                                <div class="control-item"><div class="control-info">大廳立式冷氣 (設定 24°C)</div><label class="switch"><input type="checkbox" checked><span class="slider round"></span></label></div>
+                                <div class="control-item"><div class="control-info">交誼廳全熱交換器</div><label class="switch"><input type="checkbox" checked><span class="slider round"></span></label></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header"><h3><i class="fa-solid fa-video"></i> 機電設備遠端監控</h3></div>
+                            <div class="control-list">
+                                <div class="control-item"><div class="control-info"><i class="fa-solid fa-faucet-drip"></i> 揚水馬達 A</div><label class="switch"><input type="checkbox"><span class="slider round"></span></label></div>
+                                <div class="control-item"><div class="control-info"><i class="fa-solid fa-faucet-drip"></i> 揚水馬達 B</div><label class="switch"><input type="checkbox" checked><span class="slider round"></span></label></div>
+                                <div class="control-item"><div class="control-info"><i class="fa-solid fa-elevator"></i> 電梯派車系統</div><label class="switch"><input type="checkbox" checked><span class="slider round"></span></label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== View 5: 物業服務 (Property Management) ==================== -->
+                <div id="view-prop" class="view-section">
+                    <div class="full-grid-layout">
+                        <div class="glass-card col-span-2">
+                            <div class="card-header"><h3><i class="fa-solid fa-desktop" style="color:var(--primary);"></i> 電子佈告欄發佈系統</h3></div>
+                            <div class="bulletin-list">
+                                <div class="bulletin-item urgent">
+                                    <span class="b-date">2026-11-20</span>
+                                    <span class="b-tag tag-urgent">[緊急]</span>
+                                    <span class="b-title">B1停車場出口柵欄機維修公告，車輛請改由B2出口駛出。</span>
+                                </div>
+                                <div class="bulletin-item">
+                                    <span class="b-date">2026-11-18</span>
+                                    <span class="b-tag tag-normal">[一般]</span>
+                                    <span class="b-title">第一屆社區管委會區分所有權人會議紀錄已上傳至智生活。</span>
+                                </div>
+                                <div class="bulletin-item">
+                                    <span class="b-date">2026-11-15</span>
+                                    <span class="b-tag tag-activity">[活動]</span>
+                                    <span class="b-title">週末中庭咖啡交流市集，歡迎所有住戶攜家帶眷共襄盛舉！</span>
+                                </div>
+                            </div>
+                            <button class="btn-custom mt-15"><i class="fa-solid fa-plus"></i> 新增公告</button>
+                        </div>
+                        <div class="glass-card">
+                            <div class="card-header"><h3><i class="fa-solid fa-box" style="color:#ffcc00;"></i> 待領取包裹清單 (Top 5)</h3></div>
+                            <table class="parcel-table">
+                                <thead><tr><th>戶號</th><th>收件人</th><th>物流</th></tr></thead>
+                                <tbody>
+                                    <tr><td>4A</td><td>張先生</td><td>黑貓</td></tr>
+                                    <tr><td>2B</td><td>李小姐</td><td>蝦皮</td></tr>
+                                    <tr><td>9C</td><td>王先生</td><td>郵局</td></tr>
+                                    <tr><td>5A</td><td>陳太太</td><td>黑貓</td></tr>
+                                    <tr><td>12B</td><td>吳先生</td><td>Momo</td></tr>
+                                </tbody>
+                            </table>
+                            <div style="text-align:center; padding-top:10px; color:var(--text-muted);">總計: <span id="prop-parcel-total">12</span> 件未領取</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- 腳本 -->
+    <script src="app.js"></script>
+</body>
+</html>
